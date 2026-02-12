@@ -36,10 +36,10 @@ uv run {{ project_name }} Alice    # prints "Hello, Alice!"
 
 ```python
 # Inside an IPython or Jupyter session:
-%load_ext {{ package_name }}.ipython_ext
+%load_ext {{ package_name }}.ext
 ```
 
-Edit `src/{{ package_name }}/ipython_ext.py` to inject libraries, enable magics, or
+Edit `src/{{ package_name }}/ext.py` to inject libraries, enable magics, or
 configure display settings automatically on load.
 
 ## Development
@@ -75,7 +75,7 @@ docker run --rm {{ project_name }} hello
 │   └── {{ package_name }}/
 │       ├── __init__.py     # Version & public API
 │       ├── cli.py          # Typer CLI skeleton
-│       └── ipython_ext.py  # IPython %load_ext integration
+│       └── ext.py          # IPython %load_ext integration
 └── tests/
     ├── conftest.py         # Shared fixtures
     └── test_core.py        # Smoke tests

@@ -1,7 +1,7 @@
 """IPython extension for {{ project_name }}.
 
 Usage inside IPython / Jupyter:
-    %load_ext {{ package_name }}.ipython_ext
+    %load_ext {{ package_name }}.ext
 
 This module is intentionally kept free of heavy imports so the template
 stays lightweight.  Add your own imports and magic registrations below.
@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 
 
 def load_ipython_extension(ipython: InteractiveShell) -> None:  # type: ignore[type-arg]
-    """Called by ``%load_ext {{ package_name }}.ipython_ext``.
+    """Called by ``%load_ext {{ package_name }}.ext``.
 
     Customize this function to:
     * inject frequently-used libraries into the user namespace,
@@ -51,7 +51,7 @@ def load_ipython_extension(ipython: InteractiveShell) -> None:  # type: ignore[t
 
 
 def unload_ipython_extension(ipython: InteractiveShell) -> None:  # type: ignore[type-arg]
-    """Called by ``%unload_ext {{ package_name }}.ipython_ext``.
+    """Called by ``%unload_ext {{ package_name }}.ext``.
 
     Clean up anything you set up in :func:`load_ipython_extension`.
     """

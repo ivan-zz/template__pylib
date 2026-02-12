@@ -127,7 +127,7 @@ template__pylib/
     │   └── {{package_name}}/
     │       ├── __init__.py.jinja
     │       ├── cli.py.jinja
-    │       └── ipython_ext.py.jinja
+    │       └── ext.py.jinja
     └── tests/
         ├── conftest.py.jinja
         └── test_core.py.jinja
