@@ -1,0 +1,79 @@
+# {{ project_name }}
+
+{{ description }}
+
+## Quick Start
+
+### Prerequisites
+
+| Tool | Install |
+|------|---------|
+| [uv](https://docs.astral.sh/uv/) | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
+| Python 3.11+ | managed automatically by uv |
+
+### Setup
+
+```bash
+# Install all dependencies (including dev)
+uv sync
+```
+
+### Run the CLI
+
+```bash
+uv run {{ project_name }} hello
+uv run {{ project_name }} hello Alice
+```
+
+### IPython / Jupyter Integration
+
+```python
+# Inside an IPython or Jupyter session:
+%load_ext {{ package_name }}.ipython_ext
+```
+
+Edit `src/{{ package_name }}/ipython_ext.py` to inject libraries, enable magics, or
+configure display settings automatically on load.
+
+## Development
+
+```bash
+# Run tests
+uv run pytest
+
+# Lint & format
+uv run ruff check src/ tests/
+uv run ruff format src/ tests/
+
+# Type-check
+uv run mypy src/
+```
+{% if include_docker %}
+## Docker
+
+```bash
+docker build -t {{ project_name }} .
+docker run --rm {{ project_name }} hello
+```
+{% endif %}
+## Project Structure
+
+```
+.
+├── pyproject.toml          # Project metadata, deps, tool config
+{%- if include_docker %}
+├── Dockerfile              # Multi-stage uv-optimised build
+{%- endif %}
+├── src/
+│   └── {{ package_name }}/
+│       ├── __init__.py     # Version & public API
+│       ├── cli.py          # Typer CLI skeleton
+│       └── ipython_ext.py  # IPython %load_ext integration
+└── tests/
+    ├── conftest.py         # Shared fixtures
+    └── test_core.py        # Smoke tests
+```
+
+## License
+
+MIT

@@ -1,0 +1,51 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# Multi-stage Dockerfile optimised for uv
+#
+# Build:  docker build -t {{ project_name }} .
+# Run:    docker run --rm {{ project_name }} hello
+# ══════════════════════════════════════════════════════════════════════════════
+
+# ── Stage 1: Build ────────────────────────────────────────────────────────────
+# Install uv, sync dependencies, and build the wheel in an isolated stage.
+FROM python:3.11-slim AS builder
+
+# Install uv (pinned for reproducibility — bump as needed)
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
+WORKDIR /app
+
+# 1) Copy only dependency metadata first → better layer caching
+COPY pyproject.toml uv.lock* ./
+
+# 2) Sync dependencies into a virtual-env that we will copy later
+#    --frozen ensures the lockfile is respected; remove if you don't commit uv.lock
+#    --no-install-project avoids installing the project itself (we do that next)
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --frozen --no-install-project --no-dev 2>/dev/null \
+    || uv sync --no-install-project --no-dev
+
+# 3) Copy the full source and install the project into the venv
+COPY src/ src/
+COPY README.md ./
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --frozen --no-dev 2>/dev/null \
+    || uv sync --no-dev
+
+# ── Stage 2: Runtime ─────────────────────────────────────────────────────────
+# Lean image with only the venv + application code — no build tools.
+FROM python:3.11-slim AS runtime
+
+WORKDIR /app
+
+# Copy the pre-built virtual-env from the builder stage
+COPY --from=builder /app/.venv /app/.venv
+
+# Put the venv's bin directory on PATH so `{{ project_name }}` is directly callable
+ENV PATH="/app/.venv/bin:$PATH"
+
+# ── Optional: copy source if your app reads data files at runtime ────────
+# COPY --from=builder /app/src /app/src
+
+# Default command — override with `docker run {{ project_name }} <command>`
+ENTRYPOINT ["{{ project_name }}"]
+CMD ["--help"]

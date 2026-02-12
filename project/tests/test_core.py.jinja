@@ -1,0 +1,29 @@
+"""Smoke tests — ensure the package is importable and the CLI works."""
+
+from __future__ import annotations
+
+from typer.testing import CliRunner
+
+from {{ package_name }} import __version__
+from {{ package_name }}.cli import app
+
+runner = CliRunner()
+
+
+def test_version_is_set() -> None:
+    """Package exposes a version string."""
+    assert __version__ == "{{ version }}"
+
+
+def test_hello_default() -> None:
+    """CLI hello command greets 'world' by default."""
+    result = runner.invoke(app, [])
+    assert result.exit_code == 0
+    assert "Hello, world!" in result.output
+
+
+def test_hello_custom(sample_name: str) -> None:
+    """CLI hello command greets the given name."""
+    result = runner.invoke(app, [sample_name])
+    assert result.exit_code == 0
+    assert f"Hello, {sample_name}!" in result.output

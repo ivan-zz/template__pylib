@@ -1,0 +1,46 @@
+_min_copier_version: "9.0.0"
+_subdirectory: project
+_answers_file: .copier-answers.yml
+
+_exclude:
+  - "{% if not include_docker %}Dockerfile.jinja{% endif %}"
+
+# ── Questions ─────────────────────────────────────────────────────────────────
+
+project_name:
+  type: str
+  help: "Project name (kebab-case, used for PyPI and CLI, e.g. awesome-tool)"
+  validator: >-
+    {% if not project_name | regex_search('^[a-z][a-z0-9]([a-z0-9-]*[a-z0-9])?$') %}
+    Must be lowercase kebab-case (e.g. my-awesome-lib)
+    {% endif %}
+
+package_name:
+  type: str
+  default: "{{ project_name | replace('-', '_') }}"
+  help: "Python package name (snake_case, auto-derived from project name)"
+
+version:
+  type: str
+  default: "0.1.0"
+  help: "Initial version"
+
+description:
+  type: str
+  default: "A Python library."
+  help: "Short project description"
+
+author_name:
+  type: str
+  default: "Your Name"
+  help: "Author full name"
+
+author_email:
+  type: str
+  default: "you@example.com"
+  help: "Author email address"
+
+include_docker:
+  type: bool
+  default: true
+  help: "Include a Dockerfile?"

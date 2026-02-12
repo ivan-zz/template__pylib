@@ -1,0 +1,21 @@
+"""CLI entry-point powered by Typer."""
+
+from __future__ import annotations
+
+import typer
+
+app = typer.Typer(
+    name="{{ project_name }}",
+    help="{{ description }}",
+    add_completion=False,
+)
+
+
+@app.command()
+def hello(name: str = typer.Argument("world", help="Name to greet.")) -> None:
+    """Say hello — a minimal example command."""
+    typer.echo(f"Hello, {name}!")
+
+
+if __name__ == "__main__":
+    app()

@@ -1,0 +1,59 @@
+"""IPython extension for {{ project_name }}.
+
+Usage inside IPython / Jupyter:
+    %load_ext {{ package_name }}.ipython_ext
+
+This module is intentionally kept free of heavy imports so the template
+stays lightweight.  Add your own imports and magic registrations below.
+"""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from IPython.core.interactiveshell import InteractiveShell
+
+
+def load_ipython_extension(ipython: InteractiveShell) -> None:  # type: ignore[type-arg]
+    """Called by ``%load_ext {{ package_name }}.ipython_ext``.
+
+    Customize this function to:
+    * inject frequently-used libraries into the user namespace,
+    * enable IPython magics,
+    * configure display defaults.
+
+    Examples (uncomment / adapt as needed):
+
+    .. code-block:: python
+
+        # TODO: Enable inline matplotlib plots
+        # ipython.run_line_magic("matplotlib", "inline")
+
+        # TODO: Inject pandas as ``pd`` into the REPL namespace
+        # import pandas  # noqa: E402  <-- move to top-level when ready
+        # ipython.user_ns["pd"] = pandas
+
+        # TODO: Inject numpy as ``np``
+        # import numpy  # noqa: E402
+        # ipython.user_ns["np"] = numpy
+
+        # TODO: Register a custom line magic
+        # from IPython.core.magic import register_line_magic
+        # @register_line_magic
+        # def greet(line):
+        #     print(f"Hello, {line or 'world'}!")
+
+    """
+    # ── Add your setup below ─────────────────────────────────────────────
+    # TODO: Place your extension logic here.
+    _ = ipython  # silence unused-argument linters until real logic is added
+
+
+def unload_ipython_extension(ipython: InteractiveShell) -> None:  # type: ignore[type-arg]
+    """Called by ``%unload_ext {{ package_name }}.ipython_ext``.
+
+    Clean up anything you set up in :func:`load_ipython_extension`.
+    """
+    # TODO: Tear-down logic (remove namespace entries, deregister magics, etc.)
+    _ = ipython
