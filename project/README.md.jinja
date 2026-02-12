@@ -2,30 +2,37 @@
 
 {{ description }}
 
-## Quick Start
+## Installation
 
-### Prerequisites
+### As a dependency in a parent project
 
-| Tool | Install |
-|------|---------|
-| [uv](https://docs.astral.sh/uv/) | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
-| Python 3.11+ | managed automatically by uv |
-
-### Setup
+From the parent repo root:
 
 ```bash
-# Install all dependencies (including dev)
+uv add --editable ./{{ project_name }}
+```
+
+Then import anywhere in the parent project:
+
+```python
+from {{ package_name }} import __version__
+```
+
+### Standalone
+
+```bash
+cd {{ project_name }}
 uv sync
 ```
 
-### Run the CLI
+## CLI
 
 ```bash
-uv run {{ project_name }} hello
-uv run {{ project_name }} hello Alice
+uv run {{ project_name }}          # prints "Hello, world!"
+uv run {{ project_name }} Alice    # prints "Hello, Alice!"
 ```
 
-### IPython / Jupyter Integration
+## IPython / Jupyter Integration
 
 ```python
 # Inside an IPython or Jupyter session:

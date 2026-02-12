@@ -42,5 +42,5 @@ author_email:
 
 include_docker:
   type: bool
-  default: true
+  default: false
   help: "Include a Dockerfile?"
